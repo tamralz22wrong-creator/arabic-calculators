@@ -1,0 +1,15 @@
+const C = require('./calc.js'); const assert = require('assert');
+const near = (a, b, t = 0.01) => assert(Math.abs(a - b) < t, `${a} != ${b}`);
+near(C.loan(100000, 12, 12).payment, 8884.88);
+near(C.loan(1200, 0, 12).payment, 100);
+near(C.flat(10000, 10, 12).payment, 916.67);
+const s = C.schedule(100000, 12, 12); near(s[11].balance, 0); near(s.reduce((a, r) => a + r.principal, 0), 100000);
+near(C.vat(114, 14, 'extract').net, 100); near(C.vat(100, 14, 'add').gross, 114);
+near(C.bmi(70, 175).bmi, 22.86); assert.strictEqual(C.bmi(95, 170).category, 'سمنة');
+near(C.convert(1, 'كيلومتر', 'ميل', 'length'), 0.621371, 1e-5);
+near(C.convert(100, 'سلزيوس', 'فهرنهايت', 'temp'), 212);
+near(C.convert(1, 'فدان', 'متر مربع', 'area'), 4200.833, 1e-3);
+const d = C.dateDiff('2024-02-29', '2026-12-08'); assert.deepStrictEqual([d.years, d.months, d.remDays, d.days], [2, 9, 9, 1013]);
+assert.strictEqual(C.addDays('2026-12-08', 30), '2027-01-07');
+near(C.change(80, 100), 25); assert.strictEqual(C.whatPercent(1, 0), null);
+console.log('all tests passed');
